@@ -1,0 +1,65 @@
+<robot name="fep_example">
+  <link name="base" />
+  <link name="link1" />
+  <joint name="q1" type="revolute">
+    <parent link="base" />
+    <child link="link1" />
+    <origin xyz="0 0 0.333" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.8973" upper="2.8973" effort="1" velocity="1" />
+  </joint>
+  <link name="link2" />
+  <joint name="q2" type="revolute">
+    <parent link="link1" />
+    <child link="link2" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.7628" upper="1.7628" effort="1" velocity="1" />
+  </joint>
+  <link name="link3" />
+  <joint name="q3" type="revolute">
+    <parent link="link2" />
+    <child link="link3" />
+    <origin xyz="0 -0.316 0" rpy="1.5707963267948966 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.8973" upper="2.8973" effort="1" velocity="1" />
+  </joint>
+  <link name="link4" />
+  <joint name="q4" type="revolute">
+    <parent link="link3" />
+    <child link="link4" />
+    <origin xyz="0.0825 0 0" rpy="1.5707963267948966 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.0718" upper="-0.0698" effort="1" velocity="1" />
+  </joint>
+  <link name="link5" />
+  <joint name="q5" type="revolute">
+    <parent link="link4" />
+    <child link="link5" />
+    <origin xyz="-0.0825 0.384 0" rpy="-1.5707963267948966 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.8973" upper="2.8973" effort="1" velocity="1" />
+  </joint>
+  <link name="link6" />
+  <joint name="q6" type="revolute">
+    <parent link="link5" />
+    <child link="link6" />
+    <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.0175" upper="3.7525" effort="1" velocity="1" />
+  </joint>
+  <link name="link7" />
+  <joint name="q7" type="revolute">
+    <parent link="link6" />
+    <child link="link7" />
+    <origin xyz="0.088 0 0" rpy="1.5707963267948966 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.8973" upper="2.8973" effort="1" velocity="1" />
+  </joint>
+  <link name="flange" />
+  <joint name="flange_offset" type="fixed">
+    <parent link="link7" />
+    <child link="flange" />
+    <origin xyz="0 0 0.107" />
+  </joint>
+</robot>

@@ -1,0 +1,65 @@
+<robot name="left_arm__v030__[Arms-anthropomorphic]">
+  <link name="left_arm_base" />
+  <link name="shoulder_pitch_l_j1_link" />
+  <link name="shoulder_roll_l_j2_link" />
+  <link name="elbow_pitch_l_j3_link" />
+  <link name="elbow_yaw_l_j4_link" />
+  <link name="wrist_pitch_l_j5_link" />
+  <link name="wrist_yaw_l_j6_link" />
+  <link name="wrist_roll_l_j7_link" />
+  <link name="left_ee" />
+  <joint name="SHOULDER_PITCH_L_J1" type="revolute">
+    <origin xyz="0 0.113 0.0" rpy="0 0 0" />
+    <parent link="left_arm_base" />
+    <child link="shoulder_pitch_l_j1_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.9670597283903604" upper="2.9670597283903604" effort="102" velocity="4.145" />
+  </joint>
+  <joint name="SHOULDER_ROLL_L_J2" type="revolute">
+    <origin xyz="0 0.088 0" rpy="0 0 0" />
+    <parent link="shoulder_pitch_l_j1_link" />
+    <child link="shoulder_roll_l_j2_link" />
+    <axis xyz="1 0 0" />
+    <limit lower="-2.0943951023931953" upper="1.5707963267948966" effort="102" velocity="4.145" />
+  </joint>
+  <joint name="ELBOW_PITCH_L_J3" type="revolute">
+    <origin xyz="0 0.0965 0" rpy="0 0 0" />
+    <parent link="shoulder_roll_l_j2_link" />
+    <child link="elbow_pitch_l_j3_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.9670597283903604" upper="2.9670597283903604" effort="67" velocity="4.145" />
+  </joint>
+  <joint name="ELBOW_YAW_L_J4" type="revolute">
+    <origin xyz="0.015 0.1635 0" rpy="0 0 0" />
+    <parent link="elbow_pitch_l_j3_link" />
+    <child link="elbow_yaw_l_j4_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.5830872929516078" upper="0" effort="67" velocity="4.145" />
+  </joint>
+  <joint name="WRIST_PITCH_L_J5" type="revolute">
+    <origin xyz="-0.015 0.143 0" rpy="0 0 0" />
+    <parent link="elbow_yaw_l_j4_link" />
+    <child link="wrist_pitch_l_j5_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.9670597283903604" upper="2.9670597283903604" effort="24" velocity="4.145" />
+  </joint>
+  <joint name="WRIST_YAW_L_J6" type="revolute">
+    <origin xyz="0 0.084 0" rpy="0 0 0" />
+    <parent link="wrist_pitch_l_j5_link" />
+    <child link="wrist_yaw_l_j6_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.6580627893946132" upper="1.6580627893946132" effort="24" velocity="4.145" />
+  </joint>
+  <joint name="WRIST_ROLL_L_J7" type="revolute">
+    <origin xyz="0 0.075 0" rpy="0 -1.8027E-05 0" />
+    <parent link="wrist_yaw_l_j6_link" />
+    <child link="wrist_roll_l_j7_link" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.7453292519943295" upper="1.7453292519943295" effort="24" velocity="4.145" />
+  </joint>
+  <joint name="LEFT_EE" type="fixed">
+    <origin xyz="0 0.049 0" rpy="-1.5707963267948966 0 0" />
+    <parent link="wrist_roll_l_j7_link" />
+    <child link="left_ee" />
+  </joint>
+</robot>

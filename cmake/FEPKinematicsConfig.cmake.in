@@ -1,0 +1,12 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(Eigen3 3.3 NO_MODULE)
+include("${CMAKE_CURRENT_LIST_DIR}/FEPKinematicsTargets.cmake")
+if("ModelIO" IN_LIST FEPKinematics_FIND_COMPONENTS AND
+   EXISTS "${CMAKE_CURRENT_LIST_DIR}/FEPModelIOTargets.cmake")
+    find_dependency(jsoncpp CONFIG)
+    include("${CMAKE_CURRENT_LIST_DIR}/FEPModelIOTargets.cmake")
+    set(FEPKinematics_ModelIO_FOUND TRUE)
+endif()
+check_required_components(FEPKinematics)
